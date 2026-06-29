@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#05010f" />
+<title>RACP: IDONEIDAD — MLG EDITION 🔥🌮🥤</title>
+<meta name="description" content="Examen de idoneidad RACP (Reglamento de Aviación Civil de Panamá) — edición 420% MLG. ¿Tienes lo que se necesita, noob?" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>😎</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Russo+One&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ====== FONDO ANIMADO ====== -->
+<div id="bg" aria-hidden="true">
+  <div class="bg-rgb"></div>
+  <div class="bg-grid"></div>
+  <div class="bg-scanlines"></div>
+  <div id="emoji-field"></div>
+</div>
+
+<!-- ====== OVERLAYS ====== -->
+<div id="flash" aria-hidden="true"></div>
+<div id="killstreak" class="ks" aria-hidden="true"><span id="ks-text"></span></div>
+<div id="confetti" aria-hidden="true"></div>
+
+<!-- ====== BOTON MUTE ====== -->
+<button id="muteBtn" class="mute-btn" type="button" aria-label="Silenciar / Activar sonido" title="Mute">🔊</button>
+
+<main>
+
+  <!-- ============================================================= -->
+  <!-- SPLASH -->
+  <!-- ============================================================= -->
+  <section id="screen-splash" class="screen active" aria-label="Inicio">
+    <div class="splash-inner">
+      <div class="shades" aria-hidden="true">
+        <svg viewBox="0 0 240 90" width="160" height="60">
+          <g fill="#000" stroke="#000">
+            <rect x="6" y="10" width="100" height="64" rx="10"/>
+            <rect x="134" y="10" width="100" height="64" rx="10"/>
+            <rect x="106" y="22" width="28" height="12"/>
+            <rect x="0" y="14" width="14" height="10"/>
+            <rect x="226" y="14" width="14" height="10"/>
+          </g>
+          <rect x="12" y="16" width="88" height="20" fill="#19e0ff" opacity=".85"/>
+          <rect x="140" y="16" width="88" height="20" fill="#ff2bd6" opacity=".85"/>
+        </svg>
+      </div>
+
+      <p class="kicker glitch-soft">⚠ ADVERTENCIA: INTENSIDAD MLG AL 420% ⚠</p>
+      <h1 class="title" data-text="RACP">RACP</h1>
+      <h2 class="subtitle">EXAMEN DE IDONEIDAD <span class="edition">// MLG EDITION</span></h2>
+
+      <p class="welcome">BIENVENIDO <span id="player-name" class="player">RECLUTA</span>,<br><span class="taunt">¿tienes lo que se necesita, <span class="noob">noob</span>?</span></p>
+
+      <div class="rules">
+        <div class="rule"><span class="rk">🎯 Preguntas</span><span class="rv" id="rule-count">40</span></div>
+        <div class="rule"><span class="rk">🏆 Para aprobar</span><span class="rv" id="rule-pass">90%</span></div>
+        <div class="rule"><span class="rk">⏱ Tiempo total</span><span class="rv" id="rule-time">12:00</span></div>
+        <div class="rule"><span class="rk">🔀 Opciones</span><span class="rv">MEZCLADAS</span></div>
+        <div class="rule"><span class="rk">⛔ Volver atrás</span><span class="rv">PROHIBIDO</span></div>
+        <div class="rule"><span class="rk">💀 Modo</span><span class="rv">HARDCORE</span></div>
+      </div>
+
+      <button id="startBtn" class="big-btn" type="button">
+        <span class="bb-emoji">🔫</span> INICIAR QUICKSCOPE <span class="bb-emoji">🔫</span>
+      </button>
+      <p class="hint">Tip: podés responder con el teclado (1/2/3 o A/B/C). El sonido se activa al iniciar — usá 🔊 para mutear.</p>
+      <p class="credits">Basado en el banco real del RACP · Hecho con 💚 (y Doritos 🌮) para vos.</p>
+    </div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- QUIZ -->
+  <!-- ============================================================= -->
+  <section id="screen-quiz" class="screen" aria-label="Examen">
+    <header id="hud">
+      <div class="hud-cell hud-left">
+        <span class="hud-label">PREGUNTA</span>
+        <span id="q-progress" class="hud-value">1/40</span>
+      </div>
+      <div class="hud-cell hud-center">
+        <span class="hud-label">TIEMPO</span>
+        <span id="timer" class="hud-value timer">12:00</span>
+      </div>
+      <div class="hud-cell hud-right">
+        <span class="hud-label">SCORE</span>
+        <span class="hud-value"><span id="score-ok" class="ok">✅0</span> <span id="score-bad" class="bad">❌0</span></span>
+      </div>
+      <div id="streak-badge" class="streak-badge" aria-hidden="true">🔥 <span id="streak-num">0</span> KILLSTREAK</div>
+    </header>
+
+    <div id="quiz-body">
+      <div id="question-panel">
+        <span id="q-tag" class="q-tag">Q1</span>
+        <p id="q-text">…</p>
+      </div>
+      <div id="options" role="group" aria-label="Opciones"></div>
+    </div>
+
+    <div id="progressbar"><div id="progressfill"></div></div>
+  </section>
+
+  <!-- ============================================================= -->
+  <!-- RESULTS -->
+  <!-- ============================================================= -->
+  <section id="screen-results" class="screen" aria-label="Resultados">
+    <div class="results-inner">
+      <h1 id="result-banner" class="result-banner">…</h1>
+      <p id="result-sub" class="result-sub">…</p>
+
+      <div class="score-ring-wrap">
+        <div id="score-ring" class="score-ring">
+          <span id="result-pct" class="result-pct">0%</span>
+          <span id="result-frac" class="result-frac">0/40</span>
+        </div>
+      </div>
+
+      <div id="stats" class="stats"></div>
+
+      <div class="review-head">
+        <h3>📋 REVISIÓN DE LA MISIÓN — en qué fallaste</h3>
+        <button id="toggleAll" class="mini-btn" type="button">Ver todas</button>
+      </div>
+      <div id="review" class="review"></div>
+
+      <div class="results-actions">
+        <button id="retryBtn" class="big-btn" type="button">🔁 REINTENTAR</button>
+        <button id="shareBtn" class="big-btn alt" type="button">📲 COMPARTIR</button>
+      </div>
+      <p id="share-msg" class="share-msg" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="questions.js"></script>
+<script src="sfx.js"></script>
+<script src="quiz.js"></script>
+</body>
+</html>
